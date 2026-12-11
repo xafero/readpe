@@ -34,7 +34,7 @@ and analyze PE (Portable Executables) binaries.
     brew update
     brew install openssl
 
-## How to build on Windows (via [Cygwin](https://cygwin.com))
+## How to build on Windows (via [Cygwin](https://cygwin.com) or [MSYS2](https://www.msys2.org))
 
     cd readpe
     make
