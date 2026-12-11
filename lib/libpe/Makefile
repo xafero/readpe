@@ -3,6 +3,11 @@
 # cut is necessary for Cygwin
 PLATFORM_OS := $(shell uname | cut -d_ -f1)
 
+# Treat MSYS2 like Cygwin
+ifeq ($(PLATFORM_OS), MSYS)
+PLATFORM_OS := CYGWIN
+endif
+
 ####### Makefile Conventions - Directory variables
 
 srcdir = .
