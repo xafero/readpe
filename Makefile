@@ -9,7 +9,7 @@ all:
 	cd $(LIBPE_DIR) && $(MAKE) $@
 	cd $(PEV_DIR) && $(MAKE) $@
 
-# Cygwin only
+# Cygwin only - now MSYS2
 zip:
 	cd $(PEV_DIR)/windows && $(MAKE)
 	mkdir -p $(ZIPDIR)/plugins
@@ -17,9 +17,11 @@ zip:
 	echo -ne "plugins_dir=plugins\r\n" > $(ZIPDIR)/pev.conf
 	cp $(PEV_DIR)/userdb.txt $(ZIPDIR)
 	cp lib/libpe/libpe.dll $(ZIPDIR)/
-	cp /usr/bin/cygwin1.dll $(ZIPDIR)/
-	cp /usr/bin/cygcrypto-3.dll $(ZIPDIR)/
-	cp /usr/bin/cygz.dll $(ZIPDIR)/
+	# cp /usr/bin/cygwin1.dll $(ZIPDIR)/
+	# cp /usr/bin/cygcrypto-3.dll $(ZIPDIR)/
+	# cp /usr/bin/cygz.dll $(ZIPDIR)/
+	cp /usr/bin/msys-2.0.dll $(ZIPDIR)/
+	cp /usr/bin/msys-crypto-4.dll $(ZIPDIR)/	
 	cp README.md $(ZIPDIR)/
 	cp $(PEV_DIR)/build/*.exe $(ZIPDIR)/
 	cp $(PEV_DIR)/windows/run.bat $(ZIPDIR)/
